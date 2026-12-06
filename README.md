@@ -6,9 +6,14 @@
 cloud consults) drives deterministic primitives to complete tabletop tasks on the
 open-source SO-ARM101.
 
-> Hardware line moved to [RoboHarness](https://github.com/vicfei/RoboHarness)
-> (general robotic harness, currently on CreateBlock 5-DOF). This repo keeps the
-> SO-ARM101 agent stack: mock closed-loop → 90% real-perception loop.
+> **Status 2026-12-07 — reference implementation, not a product line.** The
+> SO-ARM101 work continues in [RoboHarness](https://github.com/vicfei/RoboHarness)
+> as its second backend (SO-100/101 adapter; motion gated behind telemetry, FK
+> clearance and jaw-contact calibration). For a harness that already operates a
+> real SO-101 from coding agents, see
+> [NerveInt/NI-RUA](https://github.com/NerveInt/NI-RUA). This repo stays up,
+> un-archived, for what it holds: the five-layer skeleton, the mock closed loop
+> and the 90% real-perception loop.
 
 ## Architecture (per docs/06)
 
@@ -32,8 +37,8 @@ Perception and planning run on real components — a renderer paints the simulat
 desk into real BGR frames, OpenCV does HSV blob detection (measured round-trip
 error 0.00 mm), and an LLM planner reads rendered frames to emit primitives
 (DeepSeek-Vision, ~13 s per consult). **The only mock part is motor rotation** —
-swap in the real TCP executor when the arm is back online; everything else stays
-unchanged.
+the executor slot was never filled here: real-arm execution and its safety layer
+live in RoboHarness.
 
 ```bash
 python3 scripts/run_real_perception_demo.py              # scripted, no network
@@ -49,4 +54,5 @@ python3 scripts/run_suite.py                             # 5-task success table
 ## Status
 
 Mock loop PASS (veto demo + multi-round push convergence, evidence JSONL).
-Real-arm executor slot reserved; hardware bring-up tracked in RoboHarness.
+No further feature work is planned here: real-arm execution, the safety layer
+and the SO-101 calibration live in RoboHarness.
